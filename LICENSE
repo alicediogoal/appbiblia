@@ -1,0 +1,18 @@
+Maná — Copyright (c) 2026, desenvolvedor do Maná. Todos os direitos reservados.
+
+O código, o visual, o nome, o logotipo, os estudos, as introduções, o dicionário,
+os mapas e os demais conteúdos próprios do Maná não podem ser copiados, modificados,
+redistribuídos ou publicados, no todo ou em parte, sem autorização por escrito.
+O fato de este repositório estar visível não concede nenhuma licença de uso.
+
+Materiais de terceiros incluídos neste repositório seguem as próprias licenças:
+
+- Texto bíblico (www/dados/biblia.js): Bíblia Livre (2018), de Diego Santos,
+  Mario Sérgio e Marco Teles, atualizada da tradução de João Ferreira de Almeida
+  (1819). Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR).
+  https://ebible.org/porbr2018/ — https://creativecommons.org/licenses/by/3.0/br/
+- Fontes Figtree e Newsreader (www/fontes/): SIL Open Font License 1.1
+  (veja www/fontes/OFL-Figtree.txt e www/fontes/OFL-Newsreader.txt).
+- Capacitor (dependência de compilação): licença MIT, © Ionic.
+
+A lista completa aparece no app em Ajustes → Créditos e licenças (www/creditos.html).

@@ -1,0 +1,15 @@
+# Nunca envie para o GitHub a chave de produção (assinatura da Play Store) nem senhas.
+*.jks
+*.keystore
+!debug.keystore
+*.p12
+*.p8
+*.mobileprovision
+keystore.properties
+.env
+.env.*
+google-services.json
+GoogleService-Info.plist
+node_modules/
+android/
+ios/
