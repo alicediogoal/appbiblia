@@ -67,7 +67,7 @@ O Google considera que dados processados só no aparelho, sem sair dele, não s�
 
 ## O que depende de quem publica
 
-1. **E-mail de contato.** As páginas de privacidade e termos têm o marcador `[E-MAIL DE CONTATO]`, que precisa ser trocado antes de publicar.
+1. **E-mail de contato:** manaabiblia@gmail.com (já está nas páginas). Use o mesmo na Play Console e na App Store.
 2. **Origem dos conteúdos.** Estudos, introduções, dicionário, mapas e logotipo precisam ser criação própria (ou ter licença). Qualquer trecho copiado de livros, sites ou outros apps deve ser reescrito ou removido.
 3. **Texto antigo no histórico.** Versões anteriores à 1.10.0 usavam um texto próximo de traduções da SBB. Ele continua no histórico deste repositório público. Deixar o repositório privado esconde esse histórico (o site gratuito do iPhone pelo GitHub Pages passa a exigir plano pago do GitHub).
 4. **Nome "Maná".** Antes de investir em divulgação, pesquisar a marca no INPI (busca.inpi.gov.br) e nas lojas, e considerar registrar.
