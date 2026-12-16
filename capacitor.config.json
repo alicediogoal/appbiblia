@@ -1,6 +1,14 @@
 {
-  "appId": "app.mana.leitura",
+  "appId": "app.mana.leitura2",
   "appName": "Maná",
   "webDir": "www",
-  "android": { "backgroundColor": "#F2E9DA" }
+  "android": {
+    "backgroundColor": "#F2E9DA"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_mana",
+      "iconColor": "#8A6240"
+    }
+  }
 }
