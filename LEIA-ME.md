@@ -15,7 +15,11 @@ App de leitura da Bíblia com planos de leitura, estudos e anotações. Ele func
 | `icons/` | Ícones do app Android |
 | `capacitor.config.json` | Nome e identificador do app Android. Não mude o `appId`, senão quem já tem o app instalado não recebe a atualização |
 | `debug.keystore` | Chave que assina o APK de teste. Mantê-la permite que os testadores atualizem sem perder os dados |
+| `www/privacidade.html`, `www/termos.html`, `www/creditos.html` | Política de Privacidade, Termos de Uso e Créditos (abrem em Ajustes e na web) |
+| `www/fontes/` | Fontes do app, com as licenças |
 | `CHANGELOG.md` | O que mudou em cada versão |
+| `LICENSE` | Direitos do Maná e licenças de terceiros |
+| `docs/PUBLICACAO.md` | Respostas de privacidade para as lojas e o que falta para publicar |
 
 ## Como gerar o app
 
@@ -33,5 +37,7 @@ O app fez três ajustes no texto:
 - As marcas de edição do arquivo original foram removidas.
 
 ## Play Store
+
+Antes de publicar, leia `docs/PUBLICACAO.md`.
 
 Para publicar na Play Store, será preciso gerar uma versão assinada (`.aab`) com uma chave de produção. Essa chave deve ficar guardada nos segredos do GitHub, nunca dentro do repositório.

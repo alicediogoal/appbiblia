@@ -1,4 +1,4 @@
-const V='mana-v1.10.0',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','logo.jpg','css/app.css','js/app.js','dados/biblia.js','dados/introducoes.js'];
+const V='mana-v1.11.0',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','logo.jpg','css/app.css','fontes/fontes.css','fontes/figtree-latin.woff2','fontes/figtree-latin-ext.woff2','fontes/newsreader-latin.woff2','fontes/newsreader-latin-ext.woff2','fontes/newsreader-italic-latin.woff2','fontes/newsreader-italic-latin-ext.woff2','privacidade.html','termos.html','creditos.html','js/app.js','dados/biblia.js','dados/introducoes.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;

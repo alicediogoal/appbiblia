@@ -115,3 +115,4 @@ select{font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(-
 
 #or{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:22;padding-top:env(safe-area-inset-top,0px)}#or[hidden]{display:none}
 .nm{display:inline-flex;flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;align-items:center;justify-content:center;font:700 13px Figtree,system-ui,sans-serif}
+.mu a{color:var(--ac)}

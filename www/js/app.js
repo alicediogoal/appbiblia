@@ -66,7 +66,7 @@ function vCad(){
 
 function vAju(){
   const T=[['auto','Automático'],['light','Claro'],['dark','Escuro']];
-  return '<h1>Configurações</h1><h2 style="margin-top:0">Aparência</h2><div class="seg">'+T.map(t=>'<button class="'+(S.theme===t[0]?'on':'')+'" data-a="th" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><label for="fs">Tamanho da letra</label><input id="fs" type="range" min="16" max="30" value="'+S.size+'" data-in="size"><div class="card" style="margin-top:12px"><p class="txt" style="padding:0;margin:0;font-size:var(--fs)">No princípio, Deus criou os céus e a terra.</p></div>'+ntSet()+lemSet()+''+hlSet()+bkSet()+entSet()+'<h2>Sobre</h2><img src="logo.jpg" alt="Logo do Maná" width="260" height="260" style="display:block;width:100%;max-width:260px;height:auto;margin:0 auto 14px;border-radius:18px"><p class="mu">Maná v1.10.0. Texto bíblico: <a href="https://ebible.org/porbr2018/" target="_blank" rel="noopener">Bíblia Livre</a> (2018), de Diego Santos, Mario Sérgio e Marco Teles, atualizada da tradução de João Ferreira de Almeida (1819). Licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>. Suas anotações e seu progresso ficam salvos neste aparelho.</p><button class="btn o sm" data-a="wipe">Apagar meus dados</button>'}
+  return '<h1>Configurações</h1><h2 style="margin-top:0">Aparência</h2><div class="seg">'+T.map(t=>'<button class="'+(S.theme===t[0]?'on':'')+'" data-a="th" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><label for="fs">Tamanho da letra</label><input id="fs" type="range" min="16" max="30" value="'+S.size+'" data-in="size"><div class="card" style="margin-top:12px"><p class="txt" style="padding:0;margin:0;font-size:var(--fs)">No princípio, Deus criou os céus e a terra.</p></div>'+ntSet()+lemSet()+''+hlSet()+bkSet()+entSet()+'<h2>Sobre</h2><img src="logo.jpg" alt="Logo do Maná" width="260" height="260" style="display:block;width:100%;max-width:260px;height:auto;margin:0 auto 14px;border-radius:18px"><p class="mu">Maná v1.11.0. Texto bíblico: <a href="https://ebible.org/porbr2018/" target="_blank" rel="noopener">Bíblia Livre</a> (2018), de Diego Santos, Mario Sérgio e Marco Teles, atualizada da tradução de João Ferreira de Almeida (1819). Licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>. O Maná não coleta nenhum dado: suas anotações e seu progresso ficam salvos só neste aparelho.</p><p class="mu"><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="creditos.html">Créditos e licenças</a></p><button class="btn o sm" data-a="wipe">Apagar meus dados</button>'}
 
 const TABS=[['ini','Início',vIni],['bib','Bíblia',vBib],['pla','Planos',vPla],['cad','Caderno',vCad],['aju','Ajustes',vAju]];
 function view(){const t=TABS.find(x=>x[0]===tab);$('#main').innerHTML=t[2]();$('#nav').innerHTML=TABS.map(x=>'<button data-a="tab" data-t="'+x[0]+'"'+(x[0]===tab?' aria-current="page"':'')+'>'+x[1]+'</button>').join('')}
@@ -87,7 +87,8 @@ function sel(i){R.sel=R.sel===i?null:i;document.querySelectorAll('.v').forEach(x
   bar.hidden=false;bar.innerHTML=(stu(R.b,R.c,R.sel)?'<button class="btn" data-a="vu">Estudo</button>':'')+'<button class="btn o" data-a="vn">Anotar</button><button class="btn o" data-a="vs">Salvar</button><button class="btn o" data-a="vh">Compartilhar</button><button class="btn o" data-a="vm">Mais</button><button class="btn o" data-a="vx" aria-label="Limpar seleção">✕</button>'}
 const vref=()=>B[R.b][0]+' '+(R.c+1)+':'+(R.sel+1);
 const vtxt=()=>B[R.b][1][R.c][R.sel];
-function share(t,r){shareText('“'+t+'” ('+r+')')}
+const TRAD='Bíblia Livre';
+function share(t,r){shareText('“'+t+'” ('+r+', '+TRAD+')')}
 function sheet(h){const s=$('#sh');if(h==null){s.hidden=true;return}s.innerHTML='<div>'+h+'</div>';s.hidden=false}
 function noteSheet(n){NE=n;sheet('<h2>'+(n.id?'Editar anotação':'Nova anotação')+'</h2><label for="nr">Passagem (opcional)</label><input id="nr" value="'+e(n.ref||'')+'" placeholder="Ex.: João 3:16"><label for="nt">Anotação</label><textarea id="nt" rows="6" placeholder="O que você aprendeu ou quer lembrar?">'+e(n.text||'')+'</textarea><div class="row" style="margin-top:14px"><button class="btn" data-a="nsave">Salvar anotação</button><button class="btn o" data-a="sx">Cancelar</button>'+(n.id?'<button class="btn o" data-a="ndel">Excluir</button>':'')+'</div>')}
 function search(q){const o=$('#sr');if(!o)return;q=nz(q.trim());if(q.length<3){o.innerHTML='';return}
@@ -211,7 +212,7 @@ function imgDraw(cv,t,ref,st){const W=1080,H=1350,ST=[['#F2E9DA','#3E2F23','#8A6
   const q='“'+t+'”';let fs=70,L;for(;fs>=32;fs-=4){g.font='400 '+fs+'px Georgia,serif';L=wrapT(g,q,W-192);if(L.length*fs*1.35<=H-600)break}
   g.fillStyle=ST[1];g.textBaseline='top';g.font='400 '+fs+'px Georgia,serif';L.forEach((l,i)=>g.fillText(l,96,230+i*fs*1.35));
   g.fillStyle=ST[2];g.font='600 44px Arial,sans-serif';g.fillText('— '+ref,96,230+L.length*fs*1.35+40);
-  g.globalAlpha=.8;g.font='500 34px Arial,sans-serif';g.fillText('Maná',96,H-120);g.globalAlpha=1}
+  g.globalAlpha=.8;g.font='500 34px Arial,sans-serif';g.fillText('Maná',96,H-120);g.globalAlpha=.6;g.font='400 24px Arial,sans-serif';g.fillText('Texto: '+TRAD+' (CC BY 3.0 BR)',96,H-74);g.globalAlpha=1}
 let IMG={t:'',r:'',s:0};
 function imgSheet(t,r){IMG={t:t,r:r,s:S.theme==='dark'?1:0};sheet('<h2 style="margin-top:0">Imagem do versículo</h2><canvas id="cv" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--ln)"></canvas><div class="seg" style="margin-top:12px"><button data-a="ims" data-s="0">Claro</button><button data-a="ims" data-s="1">Escuro</button><button data-a="ims" data-s="2">Vinho</button></div><div class="row"><button class="btn" data-a="imsh">Compartilhar imagem</button><button class="btn o" data-a="imtx">Copiar texto</button><button class="btn o" data-a="sx">Fechar</button></div>');imgDraw($('#cv'),t,r,IMG.s)}
 async function imgShare(){const cv=$('#cv');if(!cv)return;try{const C=window.Capacitor&&Capacitor.Plugins;
@@ -595,7 +596,7 @@ const A2={
     Object.assign(l,{t:t,h:hm[0],m:hm[1],rep:rp,days:days,date:date,on:true});sv();sheet(null);view();nat(true)},dw:(d,el)=>showBubble(+d.i,el),ntt:()=>ntTest(),vm:()=>vmSheet(),xrs:()=>xrSheet(),dcs:()=>dicSheet(dicFor(vtxt(),R.b)),vim:()=>imgSheet(vtxt(),vref()),vdi:()=>{const v=vod();imgSheet(v.t,v.ref)},
   xo:d=>{sheet(null);open(+d.b,+d.c,null,d.v)},
   hcs:d=>{const k=R.b+':'+R.c+':'+R.sel,c=+d.c;S.hc=S.hc||{};if(c)S.hc[k]=c;else delete S.hc[k];sv();const el=document.querySelector('.v[data-i="'+R.sel+'"]');if(el){el.className=el.className.replace(/\bhc\d\b/g,'').trim()+(c?' hc'+c:'')}vmSheet()},
-  ims:d=>{IMG.s=+d.s;imgDraw($('#cv'),IMG.t,IMG.r,IMG.s)},imsh:()=>imgShare(),imtx:()=>shareText('“'+IMG.t+'” ('+IMG.r+')'),
+  ims:d=>{IMG.s=+d.s;imgDraw($('#cv'),IMG.t,IMG.r,IMG.s)},imsh:()=>imgShare(),imtx:()=>shareText('“'+IMG.t+'” ('+IMG.r+', '+TRAD+')'),
   mk:d=>{MPK=d.k;MPS=-1;view()},mp:d=>{MPS=MPS===+d.i?-1:+d.i;view()},
   bkc:()=>{try{navigator.clipboard.writeText(bkData()).then(()=>toast('Backup copiado. Cole em um lugar seguro'),()=>toast('Não foi possível copiar'))}catch(z){toast('Não foi possível copiar')}},
   bks:()=>shareText(bkData()),bkj:()=>bkMerge(false),bkp:()=>bkMerge(true),

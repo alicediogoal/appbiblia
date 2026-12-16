@@ -3,7 +3,9 @@
   "appName": "Maná",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#F2E9DA"
+    "backgroundColor": "#F2E9DA",
+    "webContentsDebuggingEnabled": false,
+    "allowMixedContent": false
   },
   "plugins": {
     "LocalNotifications": {
