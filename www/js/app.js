@@ -14,7 +14,12 @@ let tab='ini',BK=null,CT='n',CHG=false,R=null,NE=null,P=null,IDX=null,tmr;
 const td=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function toast(m){const t=$('#tt');t.textContent=m;t.hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>t.hidden=true,2200)}
-function theme(){const r=document.documentElement;S.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',S.theme);r.style.setProperty('--fs',S.size+'px')}
+const noite=()=>temaDe(S.theme)==='dark';
+function theme(){const r=document.documentElement;r.setAttribute('data-theme',temaDe(S.theme));barra();r.style.setProperty('--fs',S.size+'px')}
+/* Cor da barra do celular, conforme a tela aberta. */
+function barra(){const n=noite(),ov=OR||ED,ol=tab==='pla'&&!R&&!ov,ceu=ov||R||tab==='ini',c=ol?'#24452F':n?(tab==='ini'&&!R&&!ov?'#121845':'#171E50'):ceu?'#2E64A6':'#FFFFFF';
+  document.body.dataset.tab=tab;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=c;
+  try{const B=Capacitor.Plugins.StatusBar;if(B)B.setStyle({style:n||ol||ceu?'DARK':'LIGHT'}).catch(()=>{})}catch(x){}}
 function days(n,L){if(L&&L.seq){const T=L.seq.reduce((s,x)=>s+B[x[0]][1][x[1]].length,0),t=T/n,out=[];let cum=0;L.seq.forEach(x=>{const l=B[x[0]][1][x[1]].length,d=Math.min(n-1,Math.floor((cum+l/2)/t));(out[d]=out[d]||[]).push([x[0],x[1]]);cum+=l});return out.filter(Boolean)}L=L||CH;const T=L.reduce((s,b)=>s+B[b][1].reduce((a,c)=>a+c.length,0),0),t=T/n,out=[];let cum=0;for(const b of L)B[b][1].forEach((v,c)=>{const d=Math.min(n-1,Math.floor((cum+v.length/2)/t));(out[d]=out[d]||[]).push([b,c]);cum+=v.length});return out.filter(Boolean)}
 function plan(){if(S.plan==null)return null;if(!P||P.k!==S.plan)P={k:S.plan,d:days(MO[S.plan][1],MO[S.plan][2])};return P.d}
 function rng(d){const g=[];d.forEach(([b,c])=>{const l=g[g.length-1];if(l&&l.b===b&&l.e===c-1)l.e=c;else g.push({b,s:c,e:c})});return g.map(x=>B[x.b][0]+' '+(x.s+1)+(x.e>x.s?'–'+(x.e+1):'')).join(', ')}
@@ -27,16 +32,15 @@ function due(){const n=new Date();return String(n.getHours()).padStart(2,'0')+':
 function ring(p){return '<svg viewBox="0 0 44 44" width="84" height="84" role="img" aria-label="'+Math.round(p*100)+'% do plano"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--soft)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--ac)" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(p*113.1)+' 113.1" transform="rotate(-90 22 22)"/></svg>'}
 
 function vIni(){
-  const h=new Date().getHours(),g=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',v=vod(),p=plan();
-  let o='<h1>'+g+'</h1>'+iosHint();
+  const h=new Date().getHours(),g=h<6?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',v=vod(),p=plan();
+  let o=abertura('<h1>'+g+'</h1><p class="ver">“'+e(v.t)+'”</p><div class="rf"><button data-a="go" data-b="'+v.b+'" data-c="'+v.c+'" data-v="'+v.v+'">'+e(v.ref)+'</button><button data-a="vdi" aria-label="Compartilhar imagem do versículo">'+ico('com',20)+'Compartilhar</button></div>')+iosHint();
   if(pending()&&due())o+='<div class="banner">Seu horário de leitura é às '+e(S.time)+'. Que tal ler agora?</div>';
-  o+='<div class="verse"><p>“'+e(v.t)+'”</p><button class="ref" data-a="go" data-b="'+v.b+'" data-c="'+v.c+'" data-v="'+v.v+'">'+e(v.ref)+'</button> <button class="btn o sm" data-a="vdi">Compartilhar imagem</button></div>';
-  o+='<div class="card"><h2 style="margin-top:0">Orar a Palavra</h2><p class="mu" style="margin:0 0 10px">Transforme o versículo em conversa com Deus. Aprenda um jeito simples de orar a Bíblia.</p><div class="row"><button class="btn" data-a="orvd">Orar o versículo de hoje</button><button class="btn o" data-a="orh" data-t="a">Aprender como</button></div></div>';
-  if(!p){o+='<div class="card"><h2 style="margin-top:0">Comece sua jornada</h2><p class="mu">Escolha um plano de leitura em ordem cronológica e acompanhe o progresso dia a dia.</p><button class="btn" data-a="tab" data-t="pla">Escolher um plano</button></div>'}
+  if(!p){o+='<section class="hoje"><h2>Comece sua jornada</h2><p class="mu">Escolha um plano de leitura em ordem cronológica e acompanhe o progresso dia a dia.</p><button class="btn" data-a="tab" data-t="pla">Escolher um plano</button></section>'}
   else{const i=nextDay(),dn=S.done.length,pc=dn/p.length;
-    if(i<0)o+='<div class="card"><h2 style="margin-top:0">Plano concluído</h2><p class="mu">Você leu toda a jornada. Que caminhada!</p></div>';
-    else{const bh=sched()-(i+1);o+='<div class="card"><div class="mu">Leitura de hoje, dia '+(i+1)+' de '+p.length+'</div><h2 style="margin:4px 0 6px">'+e(rng(p[i]))+'</h2>'+(bh>0?'<p class="mu" style="margin:0 0 12px">Sem pressa: siga de onde parou.</p>':'<p class="mu" style="margin:0 0 12px">Você está em dia.</p>')+'<div class="row"><button class="btn" data-a="rd" data-i="'+i+'">Ler agora</button><button class="btn o" data-a="tg" data-i="'+i+'">Marcar como lido</button></div></div>'}
+    if(i<0)o+='<section class="hoje"><h2>Plano concluído</h2><p class="mu">Você leu toda a jornada. Que caminhada!</p></section>';
+    else{const bh=sched()-(i+1);o+='<section class="hoje"><div class="mu">Leitura de hoje, dia '+(i+1)+' de '+p.length+'</div><h2>'+e(rng(p[i]))+'</h2><p class="mu">'+(bh>0?'Sem pressa: siga de onde parou.':'Você está em dia.')+'</p><div class="row"><button class="btn" data-a="rd" data-i="'+i+'">Ler agora</button><button class="btn o" data-a="tg" data-i="'+i+'">Marcar como lido</button></div></section>'}
     o+='<div class="card ring">'+ring(pc)+'<div><b>'+Math.round(pc*100)+'%</b><div class="mu">'+dn+' de '+p.length+' dias concluídos</div></div></div>'}
+  o+='<div class="card"><h2 style="margin-top:0">Orar a Palavra</h2><p class="mu" style="margin:0 0 10px">Transforme o versículo em conversa com Deus. Aprenda um jeito simples de orar a Bíblia.</p><div class="row"><button class="btn" data-a="orvd">Orar o versículo de hoje</button><button class="btn o" data-a="orh" data-t="a">Aprender como</button></div></div>';
   if(S.last)o+='<button class="btn o" data-a="go" data-b="'+S.last[0]+'" data-c="'+S.last[1]+'">Continuar em '+e(B[S.last[0]][0])+' '+(S.last[1]+1)+'</button>';
   return o}
 
@@ -45,14 +49,18 @@ function vBib(){
   const bt=(a,z)=>{let s='<div class="grid">';for(let i=a;i<z;i++)s+='<button data-a="bk" data-b="'+i+'">'+e(B[i][0])+'</button>';return s+'</div>'};
   return '<h1>Minha Bíblia</h1><input id="q" type="search" placeholder="Buscar uma palavra ou expressão" data-in="q" aria-label="Buscar na Bíblia"><div id="sr"></div><div class="seg s4"><button class="'+(BV==='l'?'on':'')+'" data-a="bv" data-t="l">Livros</button><button class="'+(BV==='t'?'on':'')+'" data-a="bv" data-t="t">Tempo</button><button class="'+(BV==='m'?'on':'')+'" data-a="bv" data-t="m">Mapas</button><button class="'+(BV==='d'?'on':'')+'" data-a="bv" data-t="d">Dicionário</button></div>'+(BV==='t'?tlHTML():BV==='m'?mapHTML():BV==='d'?dicHTML():'<h2>Antigo Testamento</h2>'+bt(0,39)+'<h2>Novo Testamento</h2>'+bt(39,66))}
 
+let PDE=null; /* primeiro dia mostrado na lista: os já lidos ficam recolhidos */
 function vPla(){
   const p=plan();
-  if(!p||CHG){let o='<h1>Planos de leitura</h1><p class="mu">Escolha o ritmo de leitura. Os planos “por acontecimentos” seguem a ordem em que os fatos aconteceram.'+(p?' Ao trocar, o progresso atual será reiniciado.':'')+'</p>';
+  if(!p||CHG){let o=topoOliveira('<h1>Planos de leitura</h1>')+'<p class="mu">Escolha o ritmo de leitura. Os planos “por acontecimentos” seguem a ordem em que os fatos aconteceram.'+(p?' Ao trocar, o progresso atual será reiniciado.':'')+'</p>';
     MO.forEach((m,i)=>{const d=days(m[1],m[2]);o+='<div class="card"><h2 style="margin-top:0">'+m[0]+'</h2><p class="mu">'+d.length+' dias, cerca de '+(d.reduce((s,x)=>s+x.length,0)/d.length).toFixed(1).replace('.',',')+' capítulos por dia.</p><button class="btn" data-a="pl" data-i="'+i+'">Começar este plano</button></div>'});
     return o+(p?'<button class="btn o" data-a="cancel">Voltar ao plano atual</button>':'')}
   const nx=nextDay(),pc=S.done.length/p.length;
-  let o='<h1>'+MO[S.plan][0]+'</h1><div class="card ring">'+ring(pc)+'<div><b>'+S.done.length+' de '+p.length+'</b><div class="mu">dias concluídos</div></div></div><div class="row" style="margin-bottom:6px"><button class="btn o sm" data-a="chg">Trocar plano</button></div>';
-  p.forEach((d,i)=>{const dn=S.done.includes(i);o+='<div class="day'+(i===nx?' nx':'')+'"><button class="ck'+(dn?' on':'')+'" data-a="tg" data-i="'+i+'" aria-label="Dia '+(i+1)+(dn?', concluído':', pendente')+'">✓</button><div class="gr"><b>Dia '+(i+1)+'</b><div class="mu">'+e(rng(d))+'</div></div><button class="btn o sm" data-a="rd" data-i="'+i+'">Ler</button></div>'});
+  if(PDE==null)PDE=nx<0?0:Math.max(0,nx-4);
+  let o=topoOliveira('<h1>'+MO[S.plan][0]+'</h1><b class="num">'+S.done.length+' de '+p.length+'</b><p>'+(nx<0?'Todas as folhas nasceram. Que caminhada!':'Cada dia lido é uma folha nova')+'</p>')
+    +'<div class="row plh"><p class="mu">Toque na folha para marcar o dia como lido.</p><button class="btn o sm" data-a="chg">Trocar plano</button></div>'+(PDE>0?'<button class="btn o sm" data-a="pde">Ver os dias anteriores</button>':'')+'<div class="dias">';
+  for(let i=PDE;i<p.length;i++){const dn=S.done.includes(i);o+='<div class="day'+(i===nx?' nx':'')+'"><button class="folha" data-a="tg" data-i="'+i+'" aria-label="Dia '+(i+1)+(dn?', concluído':', pendente')+'">'+folhaDia(i,dn,i===nx)+'</button><div class="gr"><b>Dia '+(i+1)+'</b><div class="mu">'+e(rng(p[i]))+'</div></div><button class="btn sm'+(i===nx?'':' o')+'" data-a="rd" data-i="'+i+'" aria-label="Ler o dia '+(i+1)+'">Ler</button></div>'}
+  o+='</div>';
   return o}
 
 function vCad(){
@@ -65,22 +73,22 @@ function vCad(){
   return o}
 
 function vAju(){
-  const T=[['auto','Automático'],['light','Claro'],['dark','Escuro']];
-  return '<h1>Configurações</h1><h2 style="margin-top:0">Aparência</h2><div class="seg">'+T.map(t=>'<button class="'+(S.theme===t[0]?'on':'')+'" data-a="th" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><label for="fs">Tamanho da letra</label><input id="fs" type="range" min="16" max="30" value="'+S.size+'" data-in="size"><div class="card" style="margin-top:12px"><p class="txt" style="padding:0;margin:0;font-size:var(--fs)">No princípio, Deus criou os céus e a terra.</p></div>'+ntSet()+lemSet()+''+hlSet()+bkSet()+entSet()+'<h2>Sobre</h2><img src="logo.jpg" alt="Logo do Maná" width="260" height="260" style="display:block;width:100%;max-width:260px;height:auto;margin:0 auto 14px;border-radius:18px"><p class="mu">Maná v1.11.0. Texto bíblico: <a href="https://ebible.org/porbr2018/" target="_blank" rel="noopener">Bíblia Livre</a> (2018), de Diego Santos, Mario Sérgio e Marco Teles, atualizada da tradução de João Ferreira de Almeida (1819). Licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>. O Maná não coleta nenhum dado: suas anotações e seu progresso ficam salvos só neste aparelho.</p><p class="mu"><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="creditos.html">Créditos e licenças</a></p><button class="btn o sm" data-a="wipe">Apagar meus dados</button>'}
+  const T=[['auto','Automático'],['light','Amanhecer'],['dark','Noite']];
+  return '<h1>Configurações</h1><h2 style="margin-top:0">Aparência</h2><div class="seg">'+T.map(t=>'<button class="'+(S.theme===t[0]?'on':'')+'" data-a="th" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><p class="mu" style="margin-top:-6px">No automático, o Maná amanhece às 6h e vira noite estrelada às 18h.</p><label for="fs">Tamanho da letra</label><input id="fs" type="range" min="16" max="30" value="'+S.size+'" data-in="size"><div class="card" style="margin-top:12px"><p class="txt" style="padding:0;margin:0;font-size:var(--fs)">No princípio, Deus criou os céus e a terra.</p></div>'+ntSet()+lemSet()+hlSet()+bkSet()+entSet()+'<h2>Sobre</h2><img src="logo.jpg" alt="Logo do Maná" width="260" height="260" style="display:block;width:100%;max-width:260px;height:auto;margin:0 auto 14px;border-radius:18px"><p class="mu">Maná v1.12.0. Texto bíblico: <a href="https://ebible.org/porbr2018/" target="_blank" rel="noopener">Bíblia Livre</a> (2018), de Diego Santos, Mario Sérgio e Marco Teles, atualizada da tradução de João Ferreira de Almeida (1819). Licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>. O Maná não coleta nenhum dado: suas anotações e seu progresso ficam salvos só neste aparelho.</p><p class="mu"><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="creditos.html">Créditos e licenças</a></p><button class="btn o sm" data-a="wipe">Apagar meus dados</button>'}
 
 const TABS=[['ini','Início',vIni],['bib','Bíblia',vBib],['pla','Planos',vPla],['cad','Caderno',vCad],['aju','Ajustes',vAju]];
-function view(){const t=TABS.find(x=>x[0]===tab);$('#main').innerHTML=t[2]();$('#nav').innerHTML=TABS.map(x=>'<button data-a="tab" data-t="'+x[0]+'"'+(x[0]===tab?' aria-current="page"':'')+'>'+x[1]+'</button>').join('')}
-function setTab(t){tab=t;if(t==='bib')BK=null;CHG=false;view();window.scrollTo(0,0)}
+function view(){const t=TABS.find(x=>x[0]===tab);$('#main').innerHTML=t[2]();$('#nav').innerHTML=TABS.map(x=>'<button data-a="tab" data-t="'+x[0]+'"'+(x[0]===tab?' aria-current="page"':'')+'>'+ico(x[0])+'<span>'+x[1]+'</span></button>').join('');barra()}
+function setTab(t){tab=t;PDE=null;if(t==='bib')BK=null;CHG=false;view();window.scrollTo(0,0)}
 
 const nx=(b,c,d)=>{if(S.ord==='c'){const q=(POS[b+':'+c]||0)+d;return q<0||q>=CHR.length?null:CHR[q]}let c2=c+d,b2=b;if(c2<0){b2--;if(b2<0)return null;c2=B[b2][1].length-1}else if(c2>=B[b][1].length){b2++;if(b2>=B.length)return null;c2=0}return[b2,c2]};
 function open(b,c,day,v){R={b,c,day,sel:null};S.last=[b,c];sv();rd();if(v!=null&&v!==''){sel(+v);const el=document.querySelector('.v[data-i="'+v+'"]');if(el)el.scrollIntoView({block:'center'})}}
 function rd(){const el=$('#rd');
-  if(!R){el.hidden=true;document.body.style.overflow='';return}
+  barra();if(!R){el.hidden=true;document.body.style.overflow='';return}
   const nm=B[R.b][0],vs=B[R.b][1][R.c],p=plan();
   el.hidden=false;document.body.style.overflow='hidden';
   let ft='';
   if(R.day!=null&&p){const dn=S.done.includes(R.day);ft='<p class="mu">Leitura do dia '+(R.day+1)+': '+e(rng(p[R.day]))+'</p><button class="btn'+(dn?' o':'')+'" data-a="dn">'+(dn?'Dia concluído (desfazer)':'Marcar dia '+(R.day+1)+' como concluído')+'</button>'}
-  el.innerHTML='<div class="rh"><button data-a="close" aria-label="Fechar leitura">←</button><button class="t" data-a="pick">'+e(nm)+' '+(R.c+1)+'</button><span class="sp"></span>'+(INTRO[R.b]?'<button data-a="intro" aria-label="Introdução do livro">ⓘ</button>':'')+'<button data-a="prev" aria-label="Capítulo anterior">‹</button><button data-a="next" aria-label="Próximo capítulo">›</button></div><div class="txt">'+(R.c===0&&INTRO[R.b]&&S.intro?'<div class="banner"><button class="ref" data-a="intro">Ler a introdução de '+e(nm)+'</button></div>':'')+(S.ord==='c'?'<p class="mu">Lendo por ordem dos acontecimentos · <button class="ref" data-a="ordl">voltar à ordem dos livros</button></p>':'')+vs.map((t,i)=>vh(R.b,R.c,i,t)).join('')+'<div class="row"><button class="btn o" data-a="prev">Anterior</button><button class="btn o" data-a="next">Próximo</button></div><div style="margin-top:18px;font-family:Figtree,sans-serif">'+ft+'</div></div><div id="bar" hidden></div>';
+  el.innerHTML='<div class="rh"><button data-a="close" aria-label="Fechar leitura">←</button><button class="t" data-a="pick">'+e(nm)+' '+(R.c+1)+'</button><span class="sp"></span>'+(INTRO[R.b]?'<button data-a="intro" aria-label="Introdução do livro">ⓘ</button>':'')+'<button data-a="prev" aria-label="Capítulo anterior">‹</button><button data-a="next" aria-label="Próximo capítulo">›</button></div>'+FAIXA+'<div class="txt">'+(R.c===0&&INTRO[R.b]&&S.intro?'<div class="banner"><button class="ref" data-a="intro">Ler a introdução de '+e(nm)+'</button></div>':'')+(S.ord==='c'?'<p class="mu">Lendo por ordem dos acontecimentos · <button class="ref" data-a="ordl">voltar à ordem dos livros</button></p>':'')+vs.map((t,i)=>vh(R.b,R.c,i,t)).join('')+'<div class="row"><button class="btn o" data-a="prev">Anterior</button><button class="btn o" data-a="next">Próximo</button></div><div style="margin-top:18px;font-family:var(--fu)">'+ft+'</div></div><div id="bar" hidden></div>';
   el.scrollTop=0}
 function sel(i){R.sel=R.sel===i?null:i;document.querySelectorAll('.v').forEach(x=>x.classList.toggle('on',+x.dataset.i===R.sel));const bar=$('#bar');
   if(R.sel==null){bar.hidden=true;return}
@@ -207,14 +215,19 @@ function mapHTML(){const T=MPK==='t',box=T?[30.9,33.5,33.9,36.1]:[27,43,10,49],W
   return o}
 /* ---------- Imagem para compartilhar ---------- */
 function wrapT(g,s,w){const o=[];let l='';s.split(' ').forEach(p=>{const t=l?l+' '+p:p;if(g.measureText(t).width>w&&l){o.push(l);l=p}else l=t});if(l)o.push(l);return o}
-function imgDraw(cv,t,ref,st){const W=1080,H=1350,ST=[['#F2E9DA','#3E2F23','#8A6240'],['#231B15','#EFE4D2','#D2A877'],['#4A2A2E','#F5E8DC','#E0B98A']][st];
-  cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle=ST[0];g.fillRect(0,0,W,H);g.fillStyle=ST[2];g.fillRect(96,150,90,6);
+/* Fundo da imagem do versículo: céu com dunas, noite com estrelas ou cor lisa. */
+function imgFundo(g,W,H,st){if(st>1)return;let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  if(st===0){const l=g.createLinearGradient(0,0,0,H);[[0,'#2E64A6'],[.8,'#3F78B4'],[.86,'#F3CFCB'],[.9,'#FFE3C4']].forEach(c=>l.addColorStop(c[0],c[1]));g.fillStyle=l;g.fillRect(0,0,W,H);
+    [['#F0B7AE',1130,60],['#CF8798',1190,-50],['#8A5A86',1200,30]].forEach(d=>{g.fillStyle=d[0];g.beginPath();g.moveTo(0,H);g.lineTo(0,d[1]);g.bezierCurveTo(W*.3,d[1]-d[2],W*.65,d[1]+d[2],W,d[1]-d[2]/2);g.lineTo(W,H);g.fill()})}
+  g.fillStyle='#fff';for(let i=0;i<70;i++){const x=r()*W,y=r()*(st?H:120),d=1+r()*2.5;g.globalAlpha=st?.15+r()*.35:.3+r()*.5;if(x<80||x>W-80||y<130){g.beginPath();g.arc(x,y,d,0,7);g.fill()}}g.globalAlpha=1}
+function imgDraw(cv,t,ref,st){const W=1080,H=1350,ST=[['#2E64A6','#FFFFFF','#FFE3C4'],['#171E50','#F1EBDD','#F2CE8B'],['#24452F','#F3F7EC','#E7C869'],['#4A2A2E','#F5E8DC','#E0B98A']][st];
+  cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle=ST[0];g.fillRect(0,0,W,H);imgFundo(g,W,H,st);g.fillStyle=ST[2];g.fillRect(96,150,90,6);
   const q='“'+t+'”';let fs=70,L;for(;fs>=32;fs-=4){g.font='400 '+fs+'px Georgia,serif';L=wrapT(g,q,W-192);if(L.length*fs*1.35<=H-600)break}
   g.fillStyle=ST[1];g.textBaseline='top';g.font='400 '+fs+'px Georgia,serif';L.forEach((l,i)=>g.fillText(l,96,230+i*fs*1.35));
   g.fillStyle=ST[2];g.font='600 44px Arial,sans-serif';g.fillText('— '+ref,96,230+L.length*fs*1.35+40);
   g.globalAlpha=.8;g.font='500 34px Arial,sans-serif';g.fillText('Maná',96,H-120);g.globalAlpha=.6;g.font='400 24px Arial,sans-serif';g.fillText('Texto: '+TRAD+' (CC BY 3.0 BR)',96,H-74);g.globalAlpha=1}
 let IMG={t:'',r:'',s:0};
-function imgSheet(t,r){IMG={t:t,r:r,s:S.theme==='dark'?1:0};sheet('<h2 style="margin-top:0">Imagem do versículo</h2><canvas id="cv" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--ln)"></canvas><div class="seg" style="margin-top:12px"><button data-a="ims" data-s="0">Claro</button><button data-a="ims" data-s="1">Escuro</button><button data-a="ims" data-s="2">Vinho</button></div><div class="row"><button class="btn" data-a="imsh">Compartilhar imagem</button><button class="btn o" data-a="imtx">Copiar texto</button><button class="btn o" data-a="sx">Fechar</button></div>');imgDraw($('#cv'),t,r,IMG.s)}
+function imgSheet(t,r){IMG={t:t,r:r,s:noite()?1:0};sheet('<h2 style="margin-top:0">Imagem do versículo</h2><canvas id="cv" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--ln)"></canvas><div class="seg s4" style="margin-top:12px"><button data-a="ims" data-s="0">Amanhecer</button><button data-a="ims" data-s="1">Noite</button><button data-a="ims" data-s="2">Oliveira</button><button data-a="ims" data-s="3">Vinho</button></div><div class="row"><button class="btn" data-a="imsh">Compartilhar imagem</button><button class="btn o" data-a="imtx">Copiar texto</button><button class="btn o" data-a="sx">Fechar</button></div>');imgDraw($('#cv'),t,r,IMG.s)}
 async function imgShare(){const cv=$('#cv');if(!cv)return;try{const C=window.Capacitor&&Capacitor.Plugins;
   if(C&&C.Filesystem&&C.Share){const f=await C.Filesystem.writeFile({path:'mana-versiculo.png',data:cv.toDataURL('image/png').split(',')[1],directory:'CACHE'});await C.Share.share({title:'Maná',text:IMG.r,files:[f.uri]});return}
   const bl=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([bl],'versiculo.png',{type:'image/png'});
@@ -236,7 +249,7 @@ function estList(){normS();let o='<div class="row" style="margin-bottom:16px"><b
   return o}
 function estText(x){let o=(x.k==='p'?'PREGAÇÃO: ':'ESTUDO: ')+(x.t||'Sem título')+'\n';x.blocks.forEach(b=>{o+='\n'+b.n.toUpperCase()+'\n'+(b.x?b.x+'\n':'');b.r.forEach(r=>{o+='• '+refLab(r)+': “'+refTxt(r).map(v=>v.t).join(' ')+'”\n'})});return o+'\nCriado no app Maná.'}
 function edOpen(id,show){normS();const x=S.est.find(y=>y.id===id);if(!x)return;let p=null;for(const b of x.blocks){if(b.r.length){p=b.r[0];break}}
-  ED={id:id,panel:p,pOpen:true,ab:null,mode:show?'show':'edit',psel:[],bi:0,fs:24};const el=$('#ed');el.hidden=false;document.body.style.overflow='hidden';edRender();el.scrollTop=0}
+  ED={id:id,panel:p,pOpen:true,ab:null,mode:show?'show':'edit',psel:[],bi:0,fs:24};const el=$('#ed');el.hidden=false;document.body.style.overflow='hidden';edRender();barra();el.scrollTop=0}
 function panelHTML(){const p=ED.panel;
   if(!p)return '<div class="pn"><div class="row"><span class="mu">Veja a passagem enquanto escreve</span><span class="sp"></span><button class="btn sm" data-a="epk" data-id="">Escolher passagem</button></div></div>';
   return '<div class="pn"><div class="row"><button class="ref" data-a="epk" data-id="" style="font-size:16px">'+e(refLab(p))+'</button><span class="sp"></span><button class="ref" data-a="epn" data-d="-1" aria-label="Capítulo anterior">‹</button><button class="ref" data-a="epn" data-d="1" aria-label="Próximo capítulo">›</button><button class="ref" data-a="epo">'+(ED.pOpen?'Recolher':'Mostrar')+'</button></div>'
@@ -244,7 +257,7 @@ function panelHTML(){const p=ED.panel;
 function showHTML(x){const b=x.blocks[ED.bi];
   return '<div class="rh"><button data-a="eps" aria-label="Sair da apresentação">←</button><span class="t" style="padding:0 6px">'+(ED.bi+1)+' / '+x.blocks.length+'</span><span class="sp"></span><button data-a="efs" data-d="-2" aria-label="Diminuir letra">A−</button><button data-a="efs" data-d="2" aria-label="Aumentar letra">A+</button></div>'
    +'<div class="show" style="font-size:'+ED.fs+'px"><div class="mu" style="font-size:.6em;text-transform:uppercase;letter-spacing:.08em">'+e(x.t||'')+'</div><h2 style="font-size:1.2em;margin-top:6px">'+e(b.n)+'</h2><div style="white-space:pre-wrap">'+e(b.x||'')+'</div>'
-   +b.r.map(r=>'<div class="verse" style="margin:22px 0"><b style="font-family:Figtree,sans-serif;font-size:.65em;color:var(--ac)">'+e(refLab(r))+'</b>'+refTxt(r).map(v=>'<p style="font-size:.9em;margin:.3em 0"><sup style="color:var(--ac);font:600 .6em Figtree,sans-serif">'+v.n+'</sup> '+e(v.t)+'</p>').join('')+'</div>').join('')+'</div>'
+   +b.r.map(r=>'<div class="verse" style="margin:22px 0"><b style="font-family:var(--fu);font-size:.65em;color:var(--ac)">'+e(refLab(r))+'</b>'+refTxt(r).map(v=>'<p style="font-size:.9em;margin:.3em 0"><sup style="color:var(--ac);font:600 .6em var(--fu)">'+v.n+'</sup> '+e(v.t)+'</p>').join('')+'</div>').join('')+'</div>'
    +'<div class="row" style="padding:0 20px 60px;justify-content:center"><button class="btn o" data-a="ebp">‹ Anterior</button><button class="btn" data-a="ebn2">Próximo ›</button></div>'}
 const asz=t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight,96)+'px'};
 function edRender(){const el=$('#ed'),x=cs();if(!x)return;const st=el.scrollTop;
@@ -381,7 +394,7 @@ const OSTART={lo:['Senhor, tu és ','Eu te louvo porque '],co:['Perdoa-me porque
 const OLEARN=[['Leia devagar','Escolha um versículo ou um salmo. Leia duas vezes, em voz baixa, sem pressa.'],['Pare numa frase','Qual frase fala de Deus, de você ou de uma promessa? Fique nela por um momento, repetindo.'],['Transforme em oração','Passe a frase para a segunda pessoa e fale com Deus, não sobre ele. “O Senhor é o meu pastor” vira “Senhor, tu és o meu pastor”.'],['Responda ao texto','Louve pelo que ele mostra de Deus, confesse o que for preciso, agradeça, faça seus pedidos e entregue a Deus o que pesa.'],['Escreva e guarde','Anotar ajuda a lembrar. Mais tarde, volte às suas orações e veja o que Deus respondeu.']];
 const OEX=[[18,22,1,1,'Senhor, tu és o meu pastor. Perdoa-me por tentar me guiar sozinho. Obrigado porque nada me faltará quando estou contigo. Hoje eu me entrego a ti e peço que me conduzas.'],[49,3,6,6,'Pai, tu ouves cada petição minha. Perdoa-me pela ansiedade que carrego. Obrigado por tudo o que já fizeste. Entrego a ti o que me preocupa hoje e peço paz para o meu coração.'],[22,40,10,10,'Deus, tu estás comigo, e isso basta. Perdoa-me pelos meus medos. Obrigado porque me sustentas com a tua mão fiel. Fortalece-me hoje e ajuda-me a confiar em ti.']];
 const OMAX=6;
-function orOpen(tab,pass){OR={tab:tab||'a',pass:pass||null,f:{},mode:'g',vi:0,vp:[],sl:null};const el=$('#or');el.hidden=false;document.body.style.overflow='hidden';orRender();el.scrollTop=0}
+function orOpen(tab,pass){OR={tab:tab||'a',pass:pass||null,f:{},mode:'g',vi:0,vp:[],sl:null};const el=$('#or');el.hidden=false;document.body.style.overflow='hidden';orRender();barra();el.scrollTop=0}
 function orRender(){const el=$('#or');if(!el||!OR)return;const st=el.scrollTop;el.innerHTML=orHTML();el.querySelectorAll('textarea').forEach(asz);el.scrollTop=st}
 const orChips=(k,key)=>'<div style="margin-top:6px">'+OSTART[k].map(t=>'<button class="pc" style="font-size:13px;padding:6px 10px;margin:0 6px 6px 0" data-a="orst" data-k="'+key+'" data-t="'+e(t)+'">'+e(t.trim())+'…</button>').join('')+'</div>';
 function orLearn(){
@@ -463,7 +476,7 @@ const A={
   bk:d=>{BK=d.b===''?null:+d.b;view();window.scrollTo(0,0)},
   rd:d=>{const p=plan(),i=+d.i;open(p[i][0][0],p[i][0][1],i)},
   tg:d=>{toggle(+d.i);view()},
-  pl:d=>{S.plan=+d.i;S.start=td();S.done=[];CHG=false;P=null;sv();view();toast('Plano iniciado')},
+  pl:d=>{S.plan=+d.i;S.start=td();S.done=[];CHG=false;P=null;PDE=null;sv();view();window.scrollTo(0,0);toast('Plano iniciado')},pde:()=>{PDE=0;view()},
   chg:()=>{CHG=true;view()},cancel:()=>{CHG=false;view()},
   ct:d=>{CT=d.t;view()},
   nn:()=>noteSheet({}),
@@ -672,7 +685,7 @@ Object.assign(A,{
   orh:d=>orOpen(d.t||'a'),
   orvd:()=>{const v=vod();orOpen('o',[v.b,v.c,v.v+1,v.v+1])},
   orv:()=>{const p=[R.b,R.c,R.sel+1,R.sel+1];sheet(null);orOpen('o',p)},
-  orx:()=>{OR=null;const el=$('#or');el.hidden=true;el.innerHTML='';document.body.style.overflow=''},
+  orx:()=>{OR=null;barra();const el=$('#or');el.hidden=true;el.innerHTML='';document.body.style.overflow=''},
   ort:d=>{OR.tab=d.t;orRender();$('#or').scrollTop=0},
   orhoje:()=>{const v=vod();OR.pass=[v.b,v.c,v.v+1,v.v+1];OR.f={};orRender()},
   orex:d=>{const x=OEX[+d.i];OR.pass=[x[0],x[1],x[2],x[3]];OR.f={};OR.mode='g';OR.sl=null;OR.tab='o';orRender();$('#or').scrollTop=0},
@@ -702,3 +715,6 @@ Object.assign(A,{ecod:()=>{const el=document.getElementById('ecd'),id=codeParse(
 ['input','change'].forEach(n=>document.addEventListener(n,ev=>{const k=ev.target.dataset&&ev.target.dataset.in;if(!k)return;if(k==='q'&&n==='change')return;IN[k](ev.target.value,ev.target)}));
 setInterval(()=>{if(LN()||!S.rem||S.nd===td()||!pending()||!due())return;S.nd=td();sv();try{if(Notification.permission==='granted')new Notification('Maná',{body:'Hora da sua leitura de hoje.'})}catch(x){}toast('Hora da sua leitura de hoje');if(tab==='ini'&&!R)view()},30000);
 entInit();if(!S.v16){S.v16=1;S.vd=true;S.vdt='07:00';sv()}normS();sv();theme();view();nat();setTimeout(ntFirst,1500);
+/* Vira de dia para noite (e de noite para dia) mesmo com o app aberto. */
+const virar=()=>{if(document.documentElement.getAttribute('data-theme')!==temaDe(S.theme))theme()};
+setInterval(virar,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)virar()});
