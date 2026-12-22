@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F2E9DA">
+<meta name="theme-color" content="#FFFFFF">
+<script src="js/tema.js"></script>
 <title>Termos de Uso · Maná</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="stylesheet" href="fontes/fontes.css">
 <style>
-:root{--bg:#F2E9DA;--sf:#FAF5EB;--ink:#3E2F23;--mu:#7A6657;--ln:#DCCDB6;--ac:#8A6240;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#231B15;--sf:#2D231B;--ink:#EFE4D2;--mu:#B8A58F;--ln:#44362B;--ac:#D2A877;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+:root{--bg:#FFFFFF;--sf:#F3F8FD;--ink:#1D2F52;--mu:#566684;--ln:#D6E3F0;--ac:#2A5EA3;--fu:'Rethink Sans',system-ui,sans-serif;--fd:'Rethink Sans',system-ui,sans-serif;color-scheme:light}
+:root[data-theme="dark"]{--bg:#171E50;--sf:#202863;--ink:#F1EBDD;--mu:#B4BAE0;--ln:#3A4384;--ac:#F2CE8B;--fu:'Alegreya Sans',system-ui,sans-serif;--fd:Marcellus,Georgia,serif;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fu);-webkit-text-size-adjust:100%}
 main{max-width:720px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(48px + env(safe-area-inset-bottom,0px))}
-h1{font:500 32px/1.2 Newsreader,Georgia,serif;margin:12px 0 4px}
-h2{font:600 19px/1.3 Figtree,system-ui,sans-serif;margin:28px 0 6px}
+h1{font:500 32px/1.2 var(--fd);margin:12px 0 4px}
+h2{font:600 19px/1.3 var(--fu);margin:28px 0 6px}
 a{color:var(--ac)}
 .mu{color:var(--mu);font-size:15px}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin:16px 0}

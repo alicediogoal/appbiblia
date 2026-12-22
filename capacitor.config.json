@@ -3,14 +3,14 @@
   "appName": "Maná",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#F2E9DA",
+    "backgroundColor": "#171E50",
     "webContentsDebuggingEnabled": false,
     "allowMixedContent": false
   },
   "plugins": {
     "LocalNotifications": {
       "smallIcon": "ic_stat_mana",
-      "iconColor": "#8A6240"
+      "iconColor": "#2A5EA3"
     }
   }
 }

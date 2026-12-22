@@ -1,5 +1,11 @@
 # Versões
 
+## 1.12.0
+- Visual novo: **Amanhecer** de dia (6h às 18h) e **Noite estrelada** à noite. A troca é automática e pode ser fixada em Ajustes → Aparência.
+- Planos de leitura com o tema **Oliveira**: cada dia lido vira uma folha. A lista abre perto do dia atual, com um botão para ver os dias anteriores.
+- Ícones no menu de baixo e imagem do versículo com os novos fundos.
+- Nada muda nos dados guardados: progresso, anotações e marcações continuam iguais.
+
 ## 1.11.0
 - Política de Privacidade, Termos de Uso e Créditos e licenças, dentro do app (Ajustes → Sobre) e na versão web.
 - As fontes passam a vir dentro do app: nenhum pedido é feito a servidores de terceiros e o visual não muda sem internet.

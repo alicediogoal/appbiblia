@@ -1,0 +1,24 @@
+/* Desenhos do visual: ícones, amanhecer, noite estrelada e oliveira. Tudo em SVG, sem imagens. */
+const ICO={ini:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',bib:'<path d="M12 6C10 4.400 7 4 4 4.300V18c3-.3 6 .1 8 1.700 2-1.600 5-2 8-1.700V4.300C17 4 14 4.400 12 6zM12 6v13.500"/>',pla:'<path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500v4M15.500 3.500v4"/>',cad:'<path d="M5 20l1-4.500L16.500 5 20 8.500 9.500 19z"/>',aju:'<path d="M4 7h9M17.500 7H20M4 17h2.500M11 17h9"/><circle cx="15.200" cy="7" r="2.200"/><circle cx="8.800" cy="17" r="2.200"/>',com:'<path d="M12 15V4M8 7.500L12 4l4 3.500M5 12v8h14v-8"/>'};
+const ico=(n,s)=>'<svg viewBox="0 0 24 24" width="'+(s||24)+'" height="'+(s||24)+'" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>';
+/* Sorteio com semente fixa: os pontos de maná e as estrelas ficam sempre no mesmo lugar.
+   As classes d e n escondem, de dia e de noite, os pontos que cairiam atrás do texto. */
+function pontos(n,sem){let s=sem,o='';const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){const x=r()*100,y=r()*100,d=r()<.6?2:3,m=x>4&&x<95;o+='<i class="'+(m&&y>8&&y<60?'d ':'')+(m&&y>42?'n':'')+'" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%;width:'+d+'px;height:'+d+'px;opacity:'+(.35+r()*.6).toFixed(2)+'"></i>'}return o}
+const DUNAS='<svg class="dunas" viewBox="0 0 390 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C78-11 164-4 234 26S343 36 390 6V112H0z" fill="#F0B7AE"/><path d="M0 72C70 68 137 18 242 50S351 82 390 52V112H0z" fill="#CF8798"/><path d="M0 92C98 120 215 74 390 108V112H0z" fill="#8A5A86"/></svg>';
+const estr=(x,y,r)=>{const k=r*.14;return '<path d="M'+x+' '+(y-r)+'Q'+(x+k)+' '+(y-k)+' '+(x+r)+' '+y+'Q'+(x+k)+' '+(y+k)+' '+x+' '+(y+r)+'Q'+(x-k)+' '+(y+k)+' '+(x-r)+' '+y+'Q'+(x-k)+' '+(y-k)+' '+x+' '+(y-r)+'z" fill="#F2CE8B"/>'};
+const LIVRO='<svg class="livro" viewBox="-70 -178 140 184" width="140" height="184" aria-hidden="true">'+estr(10,-146,13)+estr(-27,-164,4)+estr(37,-172,5)+estr(-9,-124,4)+estr(27,-118,3)+'<g transform="scale(.62)" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path stroke="#F3DFC0" d="M0 0C-14-18-44-26-72-27V-164L-4-84C-14-66-8-58 0-58S14-66 4-84L72-164V-27C44-26 14-18 0 0"/><path stroke="#D9AE66" d="M0 0C-20-16-55-21-96-20V-72M0 0C20-16 55-21 96-20V-72"/></g></svg>';
+/* Abertura do Início. O CSS mostra o amanhecer ou a noite, conforme o tema. */
+const abertura=h=>'<section class="hero"><div class="pts" aria-hidden="true">'+pontos(90,7)+'</div><div class="sol" aria-hidden="true"></div>'+DUNAS+LIVRO+h+'</section>';
+/* Faixa do amanhecer no alto da leitura (só no tema claro). */
+const FAIXA='<div class="faixa" aria-hidden="true"><div class="sol"></div><svg viewBox="0 0 390 62" preserveAspectRatio="none"><path d="M0 30C90-4 170 4 240 24S350 34 390 12V62H0z" fill="#F0B7AE"/><path d="M0 50C120 16 210 46 390 36V63H0z" style="fill:var(--bg)"/></svg></div>';
+const folha=(x,y,a,l,c)=>'<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+a.toFixed(1)+')"><path d="M0 0C'+l*.25+' '+-l*.22+' '+l*.7+' '+-l*.2+' '+l+' 0C'+l*.7+' '+l*.2+' '+l*.25+' '+l*.22+' 0 0z" fill="'+c+'"/><path d="M2 0H'+l*.8+'" stroke="#fff" stroke-opacity=".28"/></g>';
+const RAMO=(()=>{const P=[[230,26],[168,30],[90,52],[14,104]],C=['#8FAE6B','#B9CC98','#6F9457'],n=9;let o='<path d="M230 26C168 30 90 52 14 104" fill="none" stroke="#A68A4B" stroke-width="3.500" stroke-linecap="round"/>';
+  for(let k=0;k<n;k++){const t=(k+.6)/n,u=1-t,f=i=>u*u*u*P[0][i]+3*u*u*t*P[1][i]+3*u*t*t*P[2][i]+t*t*t*P[3][i],g=i=>3*u*u*(P[1][i]-P[0][i])+6*u*t*(P[2][i]-P[1][i])+3*t*t*(P[3][i]-P[2][i]);
+    const x=f(0),y=f(1),a=Math.atan2(g(1),g(0)),d=a*180/Math.PI,L=50*(1-.35*k/n);
+    if(k%3===1)o+='<ellipse cx="'+(x+Math.cos(a+1.4)*17).toFixed(1)+'" cy="'+(y+Math.sin(a+1.4)*17).toFixed(1)+'" rx="7.500" ry="10" fill="#D8B24A"/>';
+    o+=folha(x,y,d-42,L,C[k%3])+folha(x,y,d+42,L*.92,C[(k+1)%3])}
+  return '<svg class="ramo" viewBox="-18 -10 248 150" width="198" height="120" aria-hidden="true">'+o+folha(14,104,146,32,C[0])+'</svg>'})();
+const topoOliveira=h=>'<header class="oliv">'+RAMO+h+'</header>';
+/* Folha de um dia do plano: cheia (lido), dourada (o próximo) ou só o contorno (ainda não lido). */
+function folhaDia(i,lido,prox){const d=i%2,f='<path d="M0 0C10-9 28-8 40 0C28 8 10 9 0 0z"/><path class="nv" d="M3 0H32"/>',g=dir=>'<g transform="translate(42 34) rotate('+(dir?-28:208)+')">'+f+'</g>';
+  return '<svg class="galho" viewBox="0 0 84 60" preserveAspectRatio="none" aria-hidden="true"><path d="M42 0C'+(d?48:36)+' 20 '+(d?48:36)+' 40 42 60" vector-effect="non-scaling-stroke"/></svg><svg class="fl'+(lido?' li':prox?' px':'')+'" viewBox="0 0 84 60" width="84" height="60" aria-hidden="true">'+g(d)+(prox&&!lido?g(!d):'')+'</svg>'}
