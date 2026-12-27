@@ -1,5 +1,9 @@
 # Versões
 
+## 1.12.1
+- Backup em arquivo: **Salvar arquivo** e restaurar escolhendo o arquivo. Copiar e colar o texto continua funcionando.
+- Backup cortado no caminho não é mais recusado: **Juntar** recupera os itens que vieram inteiros e avisa o que veio. **Substituir tudo** não aceita backup cortado, para não apagar dados.
+
 ## 1.12.0
 - Visual novo: **Amanhecer** de dia (6h às 18h) e **Noite estrelada** à noite. A troca é automática e pode ser fixada em Ajustes → Aparência.
 - Planos de leitura com o tema **Oliveira**: cada dia lido vira uma folha. A lista abre perto do dia atual, com um botão para ver os dias anteriores.
