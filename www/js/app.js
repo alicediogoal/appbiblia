@@ -74,7 +74,7 @@ function vCad(){
 
 function vAju(){
   const T=[['auto','Automático'],['light','Amanhecer'],['dark','Noite']];
-  return '<h1>Configurações</h1><h2 style="margin-top:0">Aparência</h2><div class="seg">'+T.map(t=>'<button class="'+(S.theme===t[0]?'on':'')+'" data-a="th" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><p class="mu" style="margin-top:-6px">No automático, o Maná amanhece às 6h e vira noite estrelada às 18h.</p><label for="fs">Tamanho da letra</label><input id="fs" type="range" min="16" max="30" value="'+S.size+'" data-in="size"><div class="card" style="margin-top:12px"><p class="txt" style="padding:0;margin:0;font-size:var(--fs)">No princípio, Deus criou os céus e a terra.</p></div>'+ntSet()+lemSet()+hlSet()+bkSet()+entSet()+'<h2>Sobre</h2><img src="logo.jpg" alt="Logo do Maná" width="260" height="260" style="display:block;width:100%;max-width:260px;height:auto;margin:0 auto 14px;border-radius:18px"><p class="mu">Maná v1.12.0. Texto bíblico: <a href="https://ebible.org/porbr2018/" target="_blank" rel="noopener">Bíblia Livre</a> (2018), de Diego Santos, Mario Sérgio e Marco Teles, atualizada da tradução de João Ferreira de Almeida (1819). Licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>. O Maná não coleta nenhum dado: suas anotações e seu progresso ficam salvos só neste aparelho.</p><p class="mu"><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="creditos.html">Créditos e licenças</a></p><button class="btn o sm" data-a="wipe">Apagar meus dados</button>'}
+  return '<h1>Configurações</h1><h2 style="margin-top:0">Aparência</h2><div class="seg">'+T.map(t=>'<button class="'+(S.theme===t[0]?'on':'')+'" data-a="th" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><p class="mu" style="margin-top:-6px">No automático, o Maná amanhece às 6h e vira noite estrelada às 18h.</p><label for="fs">Tamanho da letra</label><input id="fs" type="range" min="16" max="30" value="'+S.size+'" data-in="size"><div class="card" style="margin-top:12px"><p class="txt" style="padding:0;margin:0;font-size:var(--fs)">No princípio, Deus criou os céus e a terra.</p></div>'+ntSet()+lemSet()+hlSet()+bkSet()+entSet()+'<h2>Sobre</h2><img src="logo.jpg" alt="Logo do Maná" width="260" height="260" style="display:block;width:100%;max-width:260px;height:auto;margin:0 auto 14px;border-radius:18px"><p class="mu">Maná v1.12.1. Texto bíblico: <a href="https://ebible.org/porbr2018/" target="_blank" rel="noopener">Bíblia Livre</a> (2018), de Diego Santos, Mario Sérgio e Marco Teles, atualizada da tradução de João Ferreira de Almeida (1819). Licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>. O Maná não coleta nenhum dado: suas anotações e seu progresso ficam salvos só neste aparelho.</p><p class="mu"><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="creditos.html">Créditos e licenças</a></p><button class="btn o sm" data-a="wipe">Apagar meus dados</button>'}
 
 const TABS=[['ini','Início',vIni],['bib','Bíblia',vBib],['pla','Planos',vPla],['cad','Caderno',vCad],['aju','Ajustes',vAju]];
 function view(){const t=TABS.find(x=>x[0]===tab);$('#main').innerHTML=t[2]();$('#nav').innerHTML=TABS.map(x=>'<button data-a="tab" data-t="'+x[0]+'"'+(x[0]===tab?' aria-current="page"':'')+'>'+ico(x[0])+'<span>'+x[1]+'</span></button>').join('');barra()}
@@ -272,15 +272,40 @@ function pkSheet(id){ED.pb=id;const p=ED.panel||[0,0,0,0];sheet('<h2 style="marg
 function pkRead(){const b=+$('#pkb').value,n=B[b][1].length,c=parseInt($('#pkc').value,10);if(!(c>=1&&c<=n)){toast('Capítulo de 1 a '+n);return null}
   const m=B[b][1][c-1].length;let v1=parseInt($('#pkv').value,10)||0,v2=parseInt($('#pkz').value,10)||0;if(v1>m){toast('Esse capítulo tem '+m+' versículos');return null}
   if(v1&&(!v2||v2<v1))v2=v1;if(v2>m)v2=m;return [b,c-1,v1,v1?v2:0]}
-function bkSet(){return '<h2>Backup</h2><div class="card"><p class="mu" style="margin-top:0">Guarde anotações, estudos, versículos salvos, cores e progresso. Copie o backup e guarde em lugar seguro, por exemplo enviando para você mesma por e-mail ou WhatsApp.</p><div class="row"><button class="btn o" data-a="bkc">Copiar backup</button><button class="btn o" data-a="bks">Compartilhar</button></div><label for="bkt">Restaurar a partir de um backup</label><textarea id="bkt" rows="3" placeholder="Cole aqui o texto do backup"></textarea><div class="row" style="margin-top:10px"><button class="btn o sm" data-a="bkj">Juntar ao que já tenho</button><button class="btn o sm" data-a="bkp">Substituir tudo</button></div></div>'}
+function bkSet(){return '<h2>Backup</h2><div class="card"><p class="mu" style="margin-top:0">Guarde anotações, estudos, versículos salvos, cores e progresso. Salve o arquivo de backup em lugar seguro, por exemplo no iCloud, no Google Drive ou enviando para você mesma por e-mail.</p><div class="row"><button class="btn" data-a="bks">Salvar arquivo</button><button class="btn o" data-a="bkc">Copiar texto</button></div><p class="mu">Prefira o arquivo. Textos longos podem ser cortados quando enviados como mensagem.</p><label for="bkf">Restaurar a partir de um arquivo</label><input id="bkf" type="file" data-in="bkf" accept=".txt,.json,text/plain,application/json"><label for="bkt">Ou cole o texto do backup</label><textarea id="bkt" rows="3" placeholder="Cole aqui o texto do backup"></textarea><div class="row" style="margin-top:10px"><button class="btn o sm" data-a="bkj">Juntar ao que já tenho</button><button class="btn o sm" data-a="bkp">Substituir tudo</button></div></div>'}
 const bkData=()=>JSON.stringify({app:'mana',v:3,date:new Date().toISOString(),data:S});
-function bkMerge(rep){let d;try{d=JSON.parse($('#bkt').value.trim())}catch(z){toast('Backup inválido');return}
+async function bkSave(){const x=bkData(),nm='mana-backup-'+td()+'.txt';
+  try{const C=window.Capacitor&&Capacitor.Plugins;
+    if(C&&C.Filesystem&&C.Share){const f=await C.Filesystem.writeFile({path:nm,data:x,directory:'CACHE',encoding:'utf8'});await C.Share.share({title:'Backup do Maná',files:[f.uri]}).catch(()=>{});return}
+    const f=new File([x],nm,{type:'text/plain'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(z){if(z&&z.name==='AbortError')return}}
+    const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=nm;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Backup salvo nos downloads')}catch(z){toast('Não foi possível salvar o arquivo')}}
+async function bkFile(el){const f=el.files&&el.files[0];if(!f)return;
+  try{const x=await f.text();el.value='';$('#bkt').value=x;toast('Arquivo lido. Agora escolha Juntar ou Substituir')}catch(z){toast('Não foi possível ler o arquivo')}}
+/* Lê o texto do backup. Se ele foi cortado no caminho, aproveita os itens completos.
+   O item cortado ao meio fica de fora: se entrasse, "Juntar" ignoraria a versão inteira dele num backup melhor. */
+function bkRead(x){const i=x.indexOf('{"app"');if(i<0)return null;x=x.slice(i).trim();
+  try{return {d:JSON.parse(x),cut:false}}catch(z){}
+  const st=[];let q=false,esc=false,end=0,cl='';const mark=n=>{end=n;cl=st.slice().reverse().join('')};
+  for(let j=0;j<x.length;j++){const c=x[j];
+    if(q){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')q=false;continue}
+    if(c==='"')q=true;else if(c==='{')st.push('}');else if(c==='[')st.push(']');
+    else if(c==='}'||c===']'){if(st.pop()!==c)return null;if(st.length<=3)mark(j+1);if(!st.length)break}
+    else if(c===','&&st.length<=3)mark(j)}
+  try{return {d:JSON.parse(x.slice(0,end)+cl),cut:!!cl}}catch(z){return null}}
+function bkMerge(rep){const r=bkRead($('#bkt').value);let d=r&&r.d;
   d=d&&d.app==='mana'?d.data:null;if(!d||!Array.isArray(d.notes)){toast('Backup inválido');return}
+  if(rep&&r.cut){sheet('<h2 style="margin-top:0">Este backup está cortado</h2><p>Falta o final do texto. Para não apagar o que você já tem, use <b>Juntar ao que já tenho</b>.</p><button class="btn" data-a="sx">Entendi</button>');return}
   if(rep){if(!A.rp){A.rp=1;toast('Toque de novo para substituir tudo');return}A.rp=0;S={...D,...d}}
   else{const un=(a,b,k)=>{const m=new Set(a.map(k));return a.concat((b||[]).filter(x=>!m.has(k(x))))};
+    /* Categoria igual (mesmo nome, cor e traço) não entra duas vezes: as marcações passam a usar a que já existe. */
+    const mp={},have=new Set((S.cats||[]).map(c=>c.id));d.cats=(Array.isArray(d.cats)?d.cats:[]).filter(c=>{if(!c||have.has(c.id))return false;const o=(S.cats||[]).find(x=>x.n===c.n&&x.c===c.c&&x.p===c.p);if(o)mp[c.id]=o.id;return !o});
+    d.hl2=(Array.isArray(d.hl2)?d.hl2:[]).map(h=>h&&mp[h.cat]?{...h,cat:mp[h.cat]}:h);
     S.notes=un(S.notes,d.notes,x=>x.id);S.saved=un(S.saved,d.saved,x=>x.ref);S.est=un(S.est||[],d.est,x=>x.id);S.cats=un(S.cats||[],d.cats,x=>x.id);S.hl2=un(S.hl2||[],d.hl2,x=>x.id);if(d.tester&&d.tester.on&&!isTester())S.tester=d.tester;if(d.first&&(!S.first||d.first<S.first))S.first=d.first;S.pray=un(S.pray||[],d.pray,x=>x.id);S.catsInit=1;S.hc={...(d.hc||{}),...(S.hc||{})};S.done=[...new Set([...(S.done||[]),...(d.done||[])])];
     if(S.plan==null&&d.plan!=null){S.plan=d.plan;S.start=d.start;P=null}}
-  normS();sv();theme();view();toast('Backup restaurado')}
+  normS();sv();theme();view();
+  if(r.cut)sheet('<h2 style="margin-top:0">Recuperado em parte</h2><p>O texto do backup foi cortado no caminho. O que veio inteiro já está no app:</p><p>'+[['Anotações',d.notes],['Estudos',d.est],['Versículos salvos',d.saved],['Marcações',d.hl2],['Orações',d.pray]].map(y=>y[0]+': '+(Array.isArray(y[1])?y[1].length:0)).join('<br>')+'</p><p>O que vinha depois do corte não pôde ser lido. Se ainda tiver o Maná antigo, salve lá um arquivo de backup e junte aqui. Nada fica repetido.</p><button class="btn" data-a="sx">Entendi</button>');
+  else toast('Backup restaurado')}
 function eaddSheet(){sheet('<h2 style="margin-top:0">Adicionar a um estudo</h2><p class="mu">'+e(vref())+'</p>'+(S.est.length?S.est.map(x=>'<button class="btn o" style="width:100%;margin-bottom:8px;text-align:left" data-a="eat" data-i="'+x.id+'">'+e(x.t||'Sem título')+'</button>').join(''):'<p class="mu">Você ainda não tem estudos.</p>')+'<div class="row" style="margin-top:6px"><button class="btn" data-a="ean" data-k="p">Nova pregação</button><button class="btn" data-a="ean" data-k="e">Novo estudo</button></div><button class="btn o" data-a="sx" style="margin-top:10px">Cancelar</button>')}
 document.addEventListener('focusin',ev=>{if(ED&&ev.target.dataset&&ev.target.dataset.in==='ebx')ED.ab=ev.target.dataset.id});
 
@@ -589,7 +614,7 @@ function lemSheet(l){l=l||{};LE={id:l.id||0};const days=l.days&&l.days.length?l.
    +'<div class="row" style="margin-top:16px"><button class="btn" data-a="lems">Salvar</button>'+(LE.id?'<button class="btn o" data-a="lemx">Excluir</button>':'')+'<button class="btn o" data-a="sx">Cancelar</button></div>')}
 
 try{Capacitor.Plugins.App.addListener('backButton',()=>{if(!$('#sh').hidden)sheet(null);else if(OR)A.orx();else if(ED)A.edx();else if(R)A.close();else if(tab!=='ini')setTab('ini');else Capacitor.Plugins.App.exitApp()})}catch(x){}
-const IN={q:v=>search(v),size:v=>{S.size=+v;sv();theme()},
+const IN={q:v=>search(v),bkf:(v,el)=>bkFile(el),size:v=>{S.size=+v;sv();theme()},
   rem:(v,el)=>{S.rem=el.checked;sv();nat(true)},vd:(v,el)=>{S.vd=el.checked;sv();nat(true)},vdt:v=>{if(v){S.vdt=v;sv();nat(true)}},
   time:v=>{if(v){S.time=v;S.nd='';sv();nat(true)}},
   hj:(v,el)=>{S.hj=el.checked;sv()},hp:(v,el)=>{S.hp=el.checked;sv()},he:(v,el)=>{S.he=el.checked;sv()},intro:(v,el)=>{S.intro=el.checked;sv()},ord:(v,el)=>{S.ord=el.checked?'c':'l';sv()}};
@@ -612,7 +637,7 @@ const A2={
   ims:d=>{IMG.s=+d.s;imgDraw($('#cv'),IMG.t,IMG.r,IMG.s)},imsh:()=>imgShare(),imtx:()=>shareText('“'+IMG.t+'” ('+IMG.r+', '+TRAD+')'),
   mk:d=>{MPK=d.k;MPS=-1;view()},mp:d=>{MPS=MPS===+d.i?-1:+d.i;view()},
   bkc:()=>{try{navigator.clipboard.writeText(bkData()).then(()=>toast('Backup copiado. Cole em um lugar seguro'),()=>toast('Não foi possível copiar'))}catch(z){toast('Não foi possível copiar')}},
-  bks:()=>shareText(bkData()),bkj:()=>bkMerge(false),bkp:()=>bkMerge(true),
+  bks:()=>bkSave(),bkj:()=>bkMerge(false),bkp:()=>bkMerge(true),
   en:d=>{const x=estNew(d.k);view();edOpen(x.id)},eo:d=>edOpen(+d.i),epr:d=>edOpen(+d.i,true),eshl:d=>{const x=S.est.find(y=>y.id===+d.i);if(x)shareText(estText(x))},
   esh2:()=>{const x=cs();if(x)shareText(estText(x))},
   edx:()=>{clearTimeout(svT);sv();ED=null;const el=$('#ed');el.hidden=true;el.innerHTML='';document.body.style.overflow='';view()},
