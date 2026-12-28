@@ -1,5 +1,9 @@
 # Versões
 
+## Android (junto com a 1.12.1)
+- Todo APK passa a ser assinado com a mesma chave, então as próximas versões instalam por cima da anterior. Antes, cada APK saía com uma chave aleatória e o celular recusava com "conflito com um pacote já existente". O robô agora confere a assinatura e falha se ela estiver errada.
+- O app Android tem um identificador novo (`app.mana.leitura3`). Ele instala **ao lado** do Maná antigo, sem apagar nada. A troca é feita uma vez só: veja "Trocar o Maná antigo pelo novo no Android" no `LEIA-ME.md`.
+
 ## 1.12.1
 - Backup em arquivo: **Salvar arquivo** e restaurar escolhendo o arquivo. Copiar e colar o texto continua funcionando.
 - Backup cortado no caminho não é mais recusado: **Juntar** recupera os itens que vieram inteiros e avisa o que veio. **Substituir tudo** não aceita backup cortado, para não apagar dados.

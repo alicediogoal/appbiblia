@@ -25,15 +25,26 @@ jobs:
           sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application#' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
       - name: Chave fixa e versão
+        # O robô do GitHub define XDG_CONFIG_HOME, e o Gradle procura a chave lá em vez de ~/.android.
+        # Sem ANDROID_USER_HOME, cada APK sai com uma chave nova e não instala por cima do anterior.
         run: |
-          mkdir -p ~/.android
-          cp debug.keystore ~/.android/debug.keystore
+          mkdir -p "$HOME/.android"
+          cp debug.keystore "$HOME/.android/debug.keystore"
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
       - name: Compilar
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+      - name: Conferir a assinatura
+        run: |
+          esperada=$(keytool -exportcert -keystore debug.keystore -storepass android -alias androiddebugkey | sha256sum | cut -d' ' -f1)
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          if ! "$apksigner" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep -q "$esperada"; then
+            echo "::error::O APK não foi assinado com debug.keystore. Quem já tem o Maná não conseguiria atualizar."
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: Mana-APK

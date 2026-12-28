@@ -27,6 +27,17 @@ App de leitura da Bíblia com planos de leitura, estudos e anotações. Ele func
 - **iPhone (web):** o robô "Publicar versão web" atualiza o site sozinho, também a cada mudança na `main`.
 - **No computador:** abra `www/index.html` no navegador. Se preferir, rode `npx serve www` e acesse o endereço que aparecer.
 
+### Trocar o Maná antigo pelo novo no Android
+
+Necessário uma vez só, para quem instalou um APK anterior ao `app.mana.leitura3`. Não desinstale o antigo antes do fim.
+
+1. Instale o APK novo. Ficam dois ícones do Maná no celular.
+2. No Maná antigo, em **Ajustes → Backup**, toque em **Copiar backup**.
+3. No Maná novo, em **Ajustes → Backup**, cole o texto e toque duas vezes em **Substituir tudo**.
+4. Confira anotações, marcações e plano no novo. Só então desinstale o antigo.
+
+Não troque o `appId` nem o `debug.keystore` depois disso: qualquer uma das mudanças impede os testadores de atualizar.
+
 ## Texto bíblico
 
 O texto é a **Bíblia Livre** (2018), de Diego Santos, Mario Sérgio e Marco Teles, uma atualização da tradução de João Ferreira de Almeida (1819). A licença é a [Creative Commons Atribuição 3.0 Brasil](https://creativecommons.org/licenses/by/3.0/br/), e a fonte é https://ebible.org/porbr2018/.
